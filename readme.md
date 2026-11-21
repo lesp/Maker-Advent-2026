@@ -1,4 +1,5 @@
 # Maker Advent 2026
+![The Maker Advent logo](images/logo.png)
 Back for its seventh year, Maker Advent is a celebration of the maker community, where for each day of advent, a new project, tutorial, or idea is shared. Maker Advent aims to inspire creativity and innovation among makers of all skill levels.
 
 These are the files for the days where we create code, build a project or design a circuit. 
