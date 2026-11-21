@@ -37,7 +37,6 @@ for _ in range(20):
     time.sleep(1)
 
 # Get the time from the internet.
-# If that fails, use the time from the Inky Frame's battery backed RTC.
 try:
     ntptime.settime()
     t = time.localtime()
@@ -58,7 +57,6 @@ if TEST_DAY:
     day = TEST_DAY
 
 # Only redraw if we haven't already drawn today's image
-# (saves the screen refreshing every time the board wakes up)
 today = "{}-{}-{}".format(year, month, day)
 try:
     with open("last_day.txt") as f:
