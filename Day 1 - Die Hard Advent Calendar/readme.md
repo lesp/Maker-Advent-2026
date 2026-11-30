@@ -1,5 +1,5 @@
-## Die Hard Advent Calendar for Pimoroni Inky Frame 7.3
-
+# Die Hard Advent Calendar for Pimoroni Inky Frame 7.3
+![Bruce Willis in Die Hard](images/bruce.jpg)
 Maker Advent is back and for the first episode I thought it would be fun to make an Advent calendar with the Christmas classic...DIE HARD!
 
 Each day the screen updates to show a frame from the movie. There are 25 frames in total.
