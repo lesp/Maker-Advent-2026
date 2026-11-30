@@ -13,11 +13,19 @@ import secrets
 from machine import Pin, SPI
 from picographics import PicoGraphics, DISPLAY_INKY_FRAME_7 as DISPLAY
 
-# The month the calendar runs in: 11 for testing in November, 12 for the real thing
-CALENDAR_MONTH = 12
+time.sleep(5)
 
-# Set to a number (1 to 25) to force a day, or None for the real date
+# The month the calendar runs in: 11 for testing in November, 12 for the real thing
+CALENDAR_MONTH = 11
+
+# The last day that has an image: 27 for testing today, 25 for the real thing
+LAST_DAY = 27
+
+# Set to a number to force a day, or None for the real date
 TEST_DAY = None
+
+# Set to True while testing so the image redraws every time
+FORCE_REDRAW = True
 
 # Create the display and the JPEG decoder
 graphics = PicoGraphics(display=DISPLAY)
@@ -37,6 +45,7 @@ for _ in range(20):
     time.sleep(1)
 
 # Get the time from the internet.
+# If that fails, use the time from the Inky Frame's battery backed RTC.
 try:
     ntptime.settime()
     t = time.localtime()
@@ -52,11 +61,14 @@ os.mount(sd, "/sd")
 # Work out today's date
 year, month, day = time.localtime()[:3]
 print(year, month, day)
+
+# If testing, pretend it is a different day in the calendar month
 if TEST_DAY:
     month = CALENDAR_MONTH
     day = TEST_DAY
 
 # Only redraw if we haven't already drawn today's image
+# (saves the screen refreshing every time the board wakes up)
 today = "{}-{}-{}".format(year, month, day)
 try:
     with open("last_day.txt") as f:
@@ -64,8 +76,12 @@ try:
 except OSError:
     last_day = ""
 
-# If it is 1st to 25th of the calendar month, show that day's image
-if month == CALENDAR_MONTH and day <= 25 and today != last_day:
+if FORCE_REDRAW:
+    last_day = ""
+
+# If it is 1st to LAST_DAY of the calendar month, show that day's image
+if month == CALENDAR_MONTH and day <= LAST_DAY and today != last_day:
+    print("Showing frame{:04d}.jpg".format(day))
     graphics.set_pen(inky_frame.WHITE)
     graphics.clear()
     jpeg.open_file("/sd/frame{:04d}.jpg".format(day))
