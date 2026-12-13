@@ -1,0 +1,141 @@
+[
+    {
+        "id": "3be28913d827d2a8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "inj_toggle",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "Toggle",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "toggle",
+        "x": 450,
+        "y": 300,
+        "wires": [
+            [
+                "http1"
+            ]
+        ]
+    },
+    {
+        "id": "inj_on",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "On",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "on",
+        "x": 450,
+        "y": 80,
+        "wires": [
+            [
+                "http1"
+            ]
+        ]
+    },
+    {
+        "id": "inj_off",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "Off",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "off",
+        "x": 450,
+        "y": 140,
+        "wires": [
+            [
+                "http1"
+            ]
+        ]
+    },
+    {
+        "id": "inj_blink",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "Blink",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "blink",
+        "x": 450,
+        "y": 360,
+        "wires": [
+            [
+                "http1"
+            ]
+        ]
+    },
+    {
+        "id": "http1",
+        "type": "http request",
+        "z": "3be28913d827d2a8",
+        "name": "Pico",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://192.168.0.202/{{{topic}}}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 670,
+        "y": 220,
+        "wires": [
+            [
+                "dbg1"
+            ]
+        ]
+    },
+    {
+        "id": "dbg1",
+        "type": "debug",
+        "z": "3be28913d827d2a8",
+        "name": "Pico reply",
+        "active": true,
+        "complete": "payload",
+        "x": 880,
+        "y": 220,
+        "wires": []
+    }
+]

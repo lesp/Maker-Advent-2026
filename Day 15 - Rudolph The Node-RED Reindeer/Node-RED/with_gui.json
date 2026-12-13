@@ -1,0 +1,388 @@
+[
+    {
+        "id": "3be28913d827d2a8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "inj_toggle",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "Toggle",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "toggle",
+        "x": 450,
+        "y": 300,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "inj_on",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "On",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "on",
+        "x": 450,
+        "y": 80,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "inj_off",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "Off",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "off",
+        "x": 450,
+        "y": 140,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "inj_blink",
+        "type": "inject",
+        "z": "3be28913d827d2a8",
+        "name": "Blink",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "blink",
+        "x": 450,
+        "y": 360,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "dbg1",
+        "type": "debug",
+        "z": "3be28913d827d2a8",
+        "name": "Pico reply",
+        "active": true,
+        "complete": "payload",
+        "x": 1200,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "f83528d24a1a1f93",
+        "type": "http request",
+        "z": "3be28913d827d2a8",
+        "name": "Pico",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://192.168.0.202/{{{topic}}}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1050,
+        "y": 220,
+        "wires": [
+            [
+                "dbg1"
+            ]
+        ]
+    },
+    {
+        "id": "f109dd97ac8d22a1",
+        "type": "ui_button",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "group": "42342d99adf6a279",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Toggle",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 450,
+        "y": 600,
+        "wires": [
+            [
+                "4ebeb4a0c229c0ba"
+            ]
+        ]
+    },
+    {
+        "id": "4ebeb4a0c229c0ba",
+        "type": "change",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "toggle",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 600,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "5f2e0a908b8dc903",
+        "type": "ui_button",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "group": "42342d99adf6a279",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "On",
+        "tooltip": "Turn on the LED",
+        "color": "White",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 450,
+        "y": 480,
+        "wires": [
+            [
+                "6125248359f6922f"
+            ]
+        ]
+    },
+    {
+        "id": "6125248359f6922f",
+        "type": "change",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "on",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 480,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "48f1a6833a0b3de2",
+        "type": "ui_button",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "group": "42342d99adf6a279",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Off",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 450,
+        "y": 540,
+        "wires": [
+            [
+                "89fd017d33dddeef"
+            ]
+        ]
+    },
+    {
+        "id": "89fd017d33dddeef",
+        "type": "change",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "off",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 540,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "bfbe4e9bc1d78b14",
+        "type": "ui_button",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "group": "42342d99adf6a279",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Blink",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 450,
+        "y": 660,
+        "wires": [
+            [
+                "00556df322087a97"
+            ]
+        ]
+    },
+    {
+        "id": "00556df322087a97",
+        "type": "change",
+        "z": "3be28913d827d2a8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "blink",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 660,
+        "wires": [
+            [
+                "f83528d24a1a1f93"
+            ]
+        ]
+    },
+    {
+        "id": "42342d99adf6a279",
+        "type": "ui_group",
+        "name": "Rudolph",
+        "tab": "de39225e7898bb7c",
+        "order": 1,
+        "disp": true,
+        "width": "2",
+        "collapse": false,
+        "className": "color: green;"
+    },
+    {
+        "id": "de39225e7898bb7c",
+        "type": "ui_tab",
+        "name": "Rudolph_Controller",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e4382f3add97612b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
