@@ -5,7 +5,7 @@
 
 In the `pico` node, change the IP address to that of your Pico / ESP / board.
 
-## WEB UI
+## Web UI
 
 This is a partially finished version. I was sat tinkering with this while watching TV. It isn't finished, but it shows that you can design a web interface to control Rudolph.
 
